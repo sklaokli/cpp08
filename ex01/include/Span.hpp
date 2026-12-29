@@ -40,9 +40,8 @@ public:
 	template <typename Iterator>
 	void addnumber(Iterator begin, Iterator end) {
 		long distance = std::distance(begin, end);
-		if (vector.size() + static_cast<unsigned int>(distance) > N) {
+		if (vector.size() + static_cast<unsigned int>(distance) > N)
 			throw SpanException("Span: capacity reached");
-		}
 		vector.insert(vector.end(), begin, end);
 	}
 

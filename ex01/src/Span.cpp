@@ -6,7 +6,7 @@
 /*   By: sklaokli <sklaokli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/23 16:12:35 by sklaokli          #+#    #+#             */
-/*   Updated: 2026/04/28 01:52:45 by sklaokli         ###   ########.fr       */
+/*   Updated: 2026/04/28 20:06:42 by sklaokli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ Span::SpanException::SpanException(const SpanException& other)
 
 Span::SpanException& Span::SpanException::operator=(
     const SpanException& other) {
-	if (this != &other) { _msg = other._msg; }
+	if (this != &other) _msg = other._msg;
 	return *this;
 }
 
@@ -52,14 +52,13 @@ Span& Span::operator=(const Span& other) {
 Span::~Span() {}
 
 void Span::addNumber(int value) {
-	if (vector.size() >= N) { throw SpanException("Span: capacity reached"); }
+	if (vector.size() >= N) throw SpanException("Span: capacity reached");
 	vector.push_back(value);
 }
 
 int Span::shortestSpan() {
-	if (vector.size() < 2) {
+	if (vector.size() < 2)
 		throw SpanException("Span: at least 2 numbers required");
-	}
 
 	std::vector<int> sorted(vector);
 	std::sort(sorted.begin(), sorted.end());
@@ -71,9 +70,8 @@ int Span::shortestSpan() {
 }
 
 int Span::longestSpan() {
-	if (vector.size() < 2) {
+	if (vector.size() < 2)
 		throw SpanException("Span: at least 2 numbers required");
-	}
 	const_iterator min_it = std::min_element(vector.begin(), vector.end());
 	const_iterator max_it = std::max_element(vector.begin(), vector.end());
 	return *max_it - *min_it;
